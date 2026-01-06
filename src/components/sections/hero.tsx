@@ -2,93 +2,70 @@
 
 import { Button } from "@/components/ui/button"
 import { Reveal } from "@/components/ui/reveal"
-import { ArrowRight, Star } from "lucide-react"
+import { ArrowRight, Play } from "lucide-react"
 
 export function Hero() {
     return (
-        <section className="relative min-h-[100dvh] flex items-center pt-28 overflow-hidden bg-background">
-            {/* Background Image - Corporate/Luxury Vibe */}
+        <section className="relative h-screen min-h-[800px] overflow-hidden bg-background">
+            {/* Cinematic Background Image - Curated for 'Luxury Meets Nature' */}
             <div
-                className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat transform scale-105 animate-[zoom-slow_20s_infinite_alternate]"
+                className="absolute inset-0 z-0 bg-cover bg-center animate-[slow-pan_30s_linear_infinite_alternate]"
                 style={{
-                    // Using a new high-quality Unsplash image as requested
-                    backgroundImage: "url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=2000&auto=format&fit=crop')"
+                    // Specific image: Expansive Modern Living Room opening up to Nature.
+                    // Fits "Where Luxury Meets Nature" perfectly. High-end, airy, prestigious.
+                    backgroundImage: "url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=2600&auto=format&fit=crop')"
                 }}
             />
 
-            {/* Heavy layered overlays for maximum text contrast */}
-            <div className="absolute inset-0 z-10 bg-black/50 sm:bg-black/40" />
-            <div className="absolute inset-0 z-10 bg-gradient-to-r from-background via-background/90 to-transparent" />
-            <div className="absolute inset-0 z-10 bg-gradient-to-t from-background via-transparent to-transparent opacity-80" />
+            {/* Emerald Gradient Overlay */}
+            <div className="absolute inset-0 z-10 bg-emerald-overlay opacity-90" />
 
-            <div className="container mx-auto px-6 md:px-12 relative z-20 grid lg:grid-cols-2 gap-12 items-center h-full">
-                <div className="space-y-6 sm:space-y-8 pt-8 md:pt-0 pb-12">
-                    <Reveal>
-                        <div className="inline-flex items-center gap-3 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full glass-panel border border-accent/20 bg-background/50 backdrop-blur-md">
-                            <Star className="w-3 h-3 fill-accent text-accent" />
-                            <span className="text-[10px] sm:text-xs font-bold tracking-widest text-accent uppercase">Premium Property Management</span>
-                        </div>
-                    </Reveal>
+            <div className="container mx-auto px-6 md:px-12 relative z-20 h-full flex flex-col justify-center">
+                <Reveal>
+                    <div className="flex flex-col md:flex-row items-start md:items-end justify-between gap-12 mt-20">
 
-                    <Reveal delay={0.15}>
-                        <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-serif font-bold leading-[1.1] tracking-tight text-white drop-shadow-lg">
-                            Smarter <span className="text-gradient-gold italic pr-2">Luxury</span>
-                            <br />Short-Term Rentals.
-                        </h1>
-                    </Reveal>
-
-                    <Reveal delay={0.3}>
-                        <p className="text-base sm:text-lg md:text-xl text-slate-100 max-w-xl leading-relaxed font-light drop-shadow-md">
-                            Partner with the industry leaders to maximize occupancy, optimize revenue streams, and scale your portfolio with <strong className="text-white font-medium">zero</strong> operational burden.
-                        </p>
-                    </Reveal>
-
-                    <Reveal delay={0.45}>
-                        <div className="flex flex-col sm:flex-row gap-4 sm:gap-5 w-full sm:w-auto mt-4">
-                            <Button
-                                variant="gold"
-                                size="lg"
-                                className="group h-12 sm:h-14 px-8 text-base shadow-[0_0_20px_rgba(212,175,55,0.3)] hover:shadow-[0_0_30px_rgba(212,175,55,0.5)] border border-transparent w-full sm:w-auto justify-center"
-                            >
-                                Schedule Consultation
-                                <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                            </Button>
-                            <Button
-                                variant="outline"
-                                size="lg"
-                                className="h-12 sm:h-14 px-8 text-base border-white/50 bg-black/40 text-white hover:bg-white hover:text-black hover:border-white w-full sm:w-auto transition-all justify-center"
-                            >
-                                Explore Services
-                            </Button>
-                        </div>
-                    </Reveal>
-
-                    {/* Trust Indicators - Mobile Optimized */}
-                    <Reveal delay={0.6}>
-                        <div className="pt-8 mt-4 border-t border-white/20 grid grid-cols-3 gap-4 sm:gap-8 text-sm font-medium text-slate-300">
-                            <div className="text-center sm:text-left">
-                                <span className="block text-2xl sm:text-3xl font-serif text-white mb-1">40%</span>
-                                <span className="text-xs sm:text-sm opacity-80">Revenue Lift</span>
+                        {/* Main Headline Area */}
+                        <div className="max-w-4xl space-y-8">
+                            <div className="inline-flex items-center gap-2 px-3 py-1 border border-white/20 rounded-full bg-white/5 backdrop-blur-md">
+                                <span className="w-2 h-2 bg-accent rounded-full animate-pulse" />
+                                <span className="text-xs uppercase tracking-widest text-foreground font-medium">Reimagining Hospitality</span>
                             </div>
-                            <div className="relative text-center sm:text-left">
-                                <div className="absolute left-0 top-0 bottom-0 w-px bg-white/20 hidden sm:block"></div>
-                                <span className="block text-2xl sm:text-3xl font-serif text-white mb-1">150+</span>
-                                <span className="text-xs sm:text-sm opacity-80">Properties</span>
-                            </div>
-                            <div className="relative text-center sm:text-left">
-                                <div className="absolute left-0 top-0 bottom-0 w-px bg-white/20 hidden sm:block"></div>
-                                <span className="block text-2xl sm:text-3xl font-serif text-white mb-1">5.0</span>
-                                <span className="text-xs sm:text-sm opacity-80">Avg Rating</span>
+
+                            <h1 className="text-5xl md:text-7xl lg:text-8xl font-serif text-white font-medium leading-[1.05] tracking-tight">
+                                Where Luxury <br />
+                                Meets <span className="italic text-accent">Nature.</span>
+                            </h1>
+                        </div>
+
+                        {/* Right Side Description & CTA */}
+                        <div className="max-w-md space-y-8 md:pb-4">
+                            <p className="text-lg text-slate-300 leading-relaxed border-l border-accent/30 pl-6">
+                                We curate exceptional short-term rental experiences that blend 5-star hotel standards with the authentic comfort of home.
+                            </p>
+
+                            <div className="flex flex-col sm:flex-row gap-4">
+                                <Button variant="gold" size="lg" className="h-14 px-8 text-base shadow-xl hover:shadow-2xl hover:shadow-accent/20">
+                                    Partner With Us
+                                </Button>
+                                <div className="flex items-center gap-4 cursor-pointer group px-4">
+                                    <div className="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center group-hover:bg-white/10 transition-colors">
+                                        <Play className="w-4 h-4 text-white fill-white" />
+                                    </div>
+                                    <span className="text-sm font-bold uppercase tracking-widest text-white group-hover:text-accent transition-colors">Watch Film</span>
+                                </div>
                             </div>
                         </div>
-                    </Reveal>
-                </div>
+                    </div>
+                </Reveal>
             </div>
 
-            {/* Scroll Indicator */}
-            <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2 text-white/50 animate-bounce cursor-pointer opacity-0 sm:opacity-100 transition-opacity">
-                <span className="text-[10px] uppercase tracking-widest">Scroll</span>
-                <div className="w-px h-12 bg-gradient-to-b from-white/50 to-transparent" />
+            {/* Decorative 'Magazine' Footer Strip */}
+            <div className="absolute bottom-0 left-0 right-0 h-24 border-t border-white/10 bg-black/20 backdrop-blur-sm z-20 flex items-center">
+                <div className="container mx-auto px-6 md:px-12 flex justify-between items-center text-xs font-bold tracking-widest text-slate-400 uppercase">
+                    <span>Est. 2024</span>
+                    <span className="hidden md:inline-block">San Diego • Aspen • Tulum</span>
+                    <span>Scroll for More</span>
+                </div>
             </div>
         </section>
     )

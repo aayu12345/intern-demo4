@@ -13,10 +13,10 @@ export function CTA() {
 
     return (
         <section id="contact" className="py-32 relative bg-background overflow-hidden">
-            {/* Full Width Background Image - Luxury Pool */}
+            {/* Full Width Background Image - Forest Modern Exterior to match Hero */}
             <div
                 className="absolute inset-0 bg-cover bg-center"
-                style={{ backgroundImage: "url('https://images.unsplash.com/photo-1572331165267-854da2dc72af?q=80&w=2000&auto=format&fit=crop')" }}
+                style={{ backgroundImage: "url('https://images.unsplash.com/photo-1542718610-a1d656d1884c?q=80&w=2600&auto=format&fit=crop')" }}
             />
             {/* Heavy Dark Overlay for Text Readability - Increased opacity */}
             <div className="absolute inset-0 bg-black/60 mix-blend-multiply" />

@@ -1,119 +1,138 @@
 "use client"
 
-import React, { useState } from "react"
+import { useState } from "react"
+import { motion } from "framer-motion"
 import { Reveal } from "@/components/ui/reveal"
 import { ArrowUpRight } from "lucide-react"
-import { cn } from "@/components/ui/button"
 
 const services = [
     {
         id: "01",
-        title: "Revenue Optimization",
-        description: "We utilize proprietary algorithms to adjust pricing in real-time, ensuring you capture maximum revenue during peaks and maintain occupancy during lows.",
-        image: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?q=80&w=1000&auto=format&fit=crop" // Finance/Graph vibe
+        category: "Operations",
+        title: "White-Glove Housekeeping",
+        desc: "50-point turnover inspections and hotel-grade linens ensuring pure perfection.",
+        image: "https://images.unsplash.com/photo-1578683010236-d716f9a3f461?q=80&w=2000&auto=format&fit=crop" // Crisp bright linens in dark room
     },
     {
         id: "02",
-        title: "Full-Service Management",
-        description: "From 24/7 guest communication to absolute white-glove housekeeping. We handle the entire lifecycle of the reservation.",
-        image: "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&w=1000&auto=format&fit=crop" // Bedroom
+        category: "Revenue",
+        title: "Dynamic Pricing AI",
+        desc: "Algorithmic rate adjustments offering 40% higher returns than fixed pricing.",
+        image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2000&auto=format&fit=crop" // Abstract data/tech on dark screen
     },
     {
         id: "03",
-        title: "Interior Design & Staging",
-        description: "Our in-house design team transforms properties into highly desirable, 'Instagrammable' experiences that drive clicks and bookings.",
-        image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=1000&auto=format&fit=crop" // Living Room
+        category: "Design",
+        title: "Interior Curation",
+        desc: "Bespoke furniture packages and art sourcing to create viral, desire-driven spaces.",
+        image: "https://images.unsplash.com/photo-1615529182904-14819c35db37?q=80&w=2000&auto=format&fit=crop" // Dark Green Velvet Sofa (Perfect match!)
     },
     {
         id: "04",
-        title: "Asset Protection",
-        description: "Rigorous guest screening, $5M liability insurance coverage, and smart monitoring systems to keep your investment safe.",
-        image: "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?q=80&w=1000&auto=format&fit=crop" // Smart lock/security
+        category: "Concierge",
+        title: "Guest Experience",
+        desc: "24/7 localized support, from private chef bookings to exclusive local guides.",
+        image: "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?q=80&w=2000&auto=format&fit=crop" // Cocktails/Luxury dark moody
     }
 ]
 
 export function Services() {
-    const [activeService, setActiveService] = useState(0)
+    const [activeId, setActiveId] = useState("01")
 
     return (
-        <section id="services" className="py-24 bg-[#020617] relative overflow-hidden">
+        <section id="services" className="py-24 bg-background relative overflow-hidden">
+            {/* Subtle Background Texture */}
+            <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: "url('https://www.transparenttextures.com/patterns/noise.png')" }}></div>
+
             <div className="container mx-auto px-6 md:px-12 relative z-10">
+                <Reveal>
+                    <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+                        <div className="space-y-4">
+                            <span className="text-accent text-sm font-bold tracking-widest uppercase">Our Expertise</span>
+                            <h2 className="text-4xl md:text-6xl font-serif text-white font-medium leading-[1.1]">
+                                The Art of <br /> Hosting.
+                            </h2>
+                        </div>
+                        <p className="max-w-md text-slate-400 text-lg leading-relaxed">
+                            We view property management not as a logistical task, but as a high-touch hospitality service.
+                        </p>
+                    </div>
+                </Reveal>
 
-                <div className="mb-20">
-                    <Reveal>
-                        <span className="text-accent text-sm font-bold tracking-widest uppercase mb-4 block">Our Expertise</span>
-                        <h2 className="text-4xl md:text-6xl font-serif font-bold text-white max-w-2xl leading-[1.1]">
-                            Elevating Property Management.
-                        </h2>
-                    </Reveal>
-                </div>
-
-                <div className="grid lg:grid-cols-12 gap-12 lg:gap-20 items-start">
-                    {/* Left: Service List */}
-                    <div className="lg:col-span-5 flex flex-col gap-2">
-                        {services.map((service, index) => (
-                            <div
-                                key={index}
-                                className={cn(
-                                    "group relative p-6 cursor-pointer border-l-2 transition-all duration-500",
-                                    activeService === index
-                                        ? "border-accent bg-white/5"
-                                        : "border-white/10 hover:border-white/30"
-                                )}
-                                onMouseEnter={() => setActiveService(index)}
+                {/* Expandable Flex Layout - The "Greenish" Pro Design */}
+                <div className="flex flex-col lg:flex-row gap-4 h-auto lg:h-[600px]">
+                    {services.map((service) => {
+                        const isActive = activeId === service.id
+                        return (
+                            <motion.div
+                                key={service.id}
+                                layout
+                                onClick={() => setActiveId(service.id)}
+                                onHoverStart={() => setActiveId(service.id)}
+                                className={`relative rounded-2xl overflow-hidden cursor-pointer transition-all duration-500 ease-in-out border border-white/5 
+                    ${isActive ? "lg:flex-[3.5] bg-white/5" : "lg:flex-1 bg-transparent"} 
+                    h-[300px] lg:h-auto shrink-0`}
                             >
-                                <div className="flex items-baseline justify-between mb-2">
-                                    <h3 className={cn(
-                                        "text-2xl font-serif font-bold transition-colors duration-300",
-                                        activeService === index ? "text-white" : "text-slate-500 group-hover:text-slate-300"
-                                    )}>
-                                        {service.title}
-                                    </h3>
-                                    <span className="text-xs font-mono text-slate-600">/{service.id}</span>
-                                </div>
+                                {/* Background Image - Only full opacity when active, dark fade when inactive */}
+                                <div
+                                    className={`absolute inset-0 bg-cover bg-center transition-all duration-700
+                     ${isActive ? "opacity-100 scale-100 grayscale-0" : "opacity-40 scale-110 grayscale"}`}
+                                    style={{ backgroundImage: `url('${service.image}')` }}
+                                />
 
-                                <div className={cn(
-                                    "grid transition-all duration-500 ease-in-out overflow-hidden",
-                                    activeService === index ? "grid-rows-[1fr] opacity-100 opacity-100" : "grid-rows-[0fr] opacity-0"
-                                )}>
-                                    <div className="min-h-0">
-                                        <p className="text-slate-400 leading-relaxed pt-2 text-sm">{service.description}</p>
-                                        <div className="flex items-center gap-2 text-accent text-xs font-bold tracking-widest uppercase mt-4">
-                                            Explore <ArrowUpRight className="w-4 h-4" />
-                                        </div>
+                                {/* Heavy Gradient Overlays for Text Readability */}
+                                <div className={`absolute inset-0 bg-gradient-to-t from-[#05161A] via-[#05161A]/50 to-transparent transition-opacity duration-500
+                    ${isActive ? "opacity-90" : "opacity-80 lg:opacity-60"}`}
+                                />
+
+                                {/* Content Layer */}
+                                <div className="absolute inset-0 p-6 md:p-10 flex flex-col justify-end">
+                                    {/* Top Number */}
+                                    <div className="absolute top-6 right-6 lg:top-8 lg:right-8 lg:left-8 lg:right-auto">
+                                        <span className={`text-4xl lg:text-5xl font-serif font-light transition-colors duration-300
+                            ${isActive ? "text-accent" : "text-white/20"}`}>
+                                            {service.id}
+                                        </span>
+                                    </div>
+
+                                    {/* Text Content */}
+                                    <div className="relative z-10 space-y-3">
+                                        {isActive && (
+                                            <motion.span
+                                                initial={{ opacity: 0, y: 10 }}
+                                                animate={{ opacity: 1, y: 0 }}
+                                                className="text-accent text-xs font-bold tracking-[0.2em] uppercase block"
+                                            >
+                                                {service.category}
+                                            </motion.span>
+                                        )}
+
+                                        <h3 className={`font-serif text-2xl md:text-3xl text-white transition-all duration-300 
+                            ${isActive ? "scale-100 origin-left" : "lg:-rotate-90 lg:origin-bottom-left lg:absolute lg:bottom-10 lg:left-10 lg:w-[300px] lg:text-nowrap"}`}>
+                                            {service.title}
+                                        </h3>
+
+                                        {isActive && (
+                                            <motion.div
+                                                initial={{ opacity: 0, height: 0 }}
+                                                animate={{ opacity: 1, height: "auto" }}
+                                                className="space-y-4 pt-2"
+                                            >
+                                                <p className="text-slate-300 text-sm md:text-base leading-relaxed max-w-lg">
+                                                    {service.desc}
+                                                </p>
+                                                <button className="flex items-center gap-2 text-white text-sm font-semibold group w-fit">
+                                                    <span className="border-b border-accent pb-0.5 group-hover:text-accent transition-colors">See Details</span>
+                                                    <ArrowUpRight className="w-4 h-4 text-accent group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                                                </button>
+                                            </motion.div>
+                                        )}
                                     </div>
                                 </div>
-                            </div>
-                        ))}
-                    </div>
-
-                    {/* Right: Dynamic Image Display */}
-                    <div className="lg:col-span-7 relative h-[600px] rounded-3xl overflow-hidden hidden lg:block border border-white/10">
-                        {services.map((service, index) => (
-                            <div
-                                key={index}
-                                className={cn(
-                                    "absolute inset-0 transition-opacity duration-700 ease-in-out bg-cover bg-center",
-                                    activeService === index ? "opacity-100 scale-100" : "opacity-0 scale-105"
-                                )}
-                                style={{ backgroundImage: `url('${service.image}')` }}
-                            >
-                                <div className="absolute inset-0 bg-black/20" /> {/* Subtle darkening */}
-                            </div>
-                        ))}
-
-                        {/* Glass Info Card Overlay */}
-                        <div className="absolute bottom-8 right-8 left-8 p-6 bg-black/40 backdrop-blur-md border border-white/10 rounded-2xl flex justify-between items-center text-white/90">
-                            <span className="font-medium">Premium Service Standard</span>
-                            <div className="flex gap-2">
-                                <div className="w-2 h-2 rounded-full bg-red-500" />
-                                <div className="w-2 h-2 rounded-full bg-yellow-500" />
-                                <div className="w-2 h-2 rounded-full bg-green-500" />
-                            </div>
-                        </div>
-                    </div>
+                            </motion.div>
+                        )
+                    })}
                 </div>
-
             </div>
         </section>
     )

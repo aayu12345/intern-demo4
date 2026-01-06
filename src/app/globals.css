@@ -4,33 +4,34 @@
   --font-sans: var(--font-sans);
   --font-serif: var(--font-serif);
 
-  /* Deep Navy / Black Base */
-  --color-background: #020617;
-  /* Slate 950 */
-  --color-foreground: #f8fafc;
-  /* Slate 50 */
+  /* "Living Room Luxury" Palette - Derived from Image */
+  --color-background: #050a09;
+  /* Deepest Organic Black (Window Frame Color) */
+  --color-foreground: #f2f2e8;
+  /* Crisp Warm White (Ceiling/Light Highlight) */
 
   /* Primary Actions */
-  --color-primary: #f8fafc;
-  --color-primary-foreground: #020617;
+  --color-primary: #f2f2e8;
+  --color-primary-foreground: #050a09;
 
-  /* Luxury Gold Accent - Shifted towards Green/Olive */
-  --color-accent: #C5BC74;
-  /* Olive/Champagne Gold */
-  --color-accent-hover: #A9A25A;
-  --color-accent-foreground: #020617;
+  /* Accent: Warm Sunlight/Wood Tone */
+  --color-accent: #decb98;
+  /* Champagne Gold / Pale Wood */
+  --color-accent-hover: #e8dcb5;
+  --color-accent-foreground: #050a09;
 
-  /* Surface / Cards */
-  --color-surface: rgba(30, 41, 59, 0.4);
-  /* Slate 800 with opacity */
-  --color-surface-hover: rgba(30, 41, 59, 0.6);
-  --color-border: rgba(255, 255, 255, 0.1);
+  /* Surfaces */
+  --color-surface: rgba(20, 30, 25, 0.6);
+  /* Semi-transparent dark green-grey */
+  --color-surface-hover: rgba(30, 40, 35, 0.8);
+  --color-border: rgba(222, 203, 152, 0.15);
+  /* Gold Trace */
 
   --color-muted: #94a3b8;
-  /* Slate 400 */
 
-  --animate-fade-in: fade-in 1s ease-out forwards;
-  --animate-slide-up: slide-up 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-fade-in: fade-in 1.2s ease-out forwards;
+  --animate-slide-up: slide-up 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  --animate-slow-pan: slow-pan 30s linear infinite alternate;
 }
 
 @keyframes fade-in {
@@ -46,7 +47,7 @@
 @keyframes slide-up {
   from {
     opacity: 0;
-    transform: translateY(40px);
+    transform: translateY(30px);
   }
 
   to {
@@ -55,32 +56,44 @@
   }
 }
 
-/* Glassmorphism Utilities */
+@keyframes slow-pan {
+  from {
+    transform: scale(1.1) translate(0%, 0%);
+  }
+
+  to {
+    transform: scale(1.2) translate(-2%, -2%);
+  }
+}
+
+/* HIGH VISIBILITY UTILITIES */
+
+/* Glass with heavier blur for text readability */
 .glass-panel {
-  background: var(--color-surface);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(10, 15, 12, 0.7);
+  /* Much darker glass */
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   border: 1px solid var(--color-border);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
 }
 
 .text-gradient-gold {
-  background: linear-gradient(135deg, #e8e2b2 0%, #C5BC74 50%, #8f8a4d 100%);
+  background: linear-gradient(to right, #decb98 0%, #f7efd2 50%, #b8a865 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
   background-size: 200% auto;
-  animation: shine 4s linear infinite;
 }
 
-@keyframes shine {
-  to {
-    background-position: 200% center;
-  }
-}
-
-.bg-hero-overlay {
+/* Global Overlay - Ensures text pops on ANY image */
+.bg-emerald-overlay {
   background: linear-gradient(to bottom,
-      rgba(2, 6, 23, 0.3) 0%,
-      rgba(2, 6, 23, 0.7) 50%,
-      rgba(2, 6, 23, 1) 100%);
+      rgba(5, 10, 9, 0.4) 0%,
+      /* Top: Clearer for header */
+      rgba(5, 10, 9, 0.7) 40%,
+      /* Middle: Darker for text */
+      rgba(5, 10, 9, 0.95) 100%
+      /* Bottom: Solid for blend */
+    );
 }

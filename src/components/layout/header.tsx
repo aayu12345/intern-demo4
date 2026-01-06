@@ -19,68 +19,80 @@ export function Header() {
     }, [])
 
     const navLinks = [
+        { name: "Home", href: "/" },
         { name: "Services", href: "#services" },
-        { name: "About", href: "#about" },
-        { name: "Expertise", href: "#expertise" }, // Originally "Portfolio" but Expertise sounds more "Consulting"
+        // { name: "About", href: "#about" }, // Hidden until About section exists
         { name: "Contact", href: "#contact" },
     ]
 
     return (
         <header
             className={cn(
-                "fixed top-0 w-full z-50 transition-all duration-300",
-                isScrolled ? "glass-nav py-4" : "bg-transparent py-6"
+                "fixed top-0 w-full z-50 transition-all duration-500",
+                "bg-[#050a09]/90 backdrop-blur-xl border-b border-white/5 py-4 shadow-2xl"
             )}
         >
             <div className="container mx-auto px-6 md:px-12 flex items-center justify-between">
                 {/* Logo */}
-                <Link href="/" className="text-2xl font-serif font-bold tracking-tight text-primary">
-                    STR <span className="text-accent">Brains</span>
+                <Link href="/" className="relative z-50 group">
+                    <span className="text-2xl font-serif font-bold tracking-tight text-white group-hover:text-accent transition-colors">
+                        STR <span className="text-accent group-hover:text-white transition-colors">Brains</span>
+                    </span>
                 </Link>
 
                 {/* Desktop Nav */}
-                <nav className="hidden md:flex items-center gap-8">
+                <nav className="hidden md:flex items-center gap-10">
                     {navLinks.map((link) => (
                         <Link
                             key={link.name}
                             href={link.href}
-                            className="text-sm font-medium text-slate-600 hover:text-accent transition-colors"
+                            className="text-sm font-bold uppercase tracking-widest transition-all duration-300 relative group overflow-hidden text-slate-300 hover:text-white"
                         >
-                            {link.name}
+                            <span className="relative z-10">{link.name}</span>
+                            <span className="absolute bottom-0 left-0 w-full h-[1px] bg-accent transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></span>
                         </Link>
                     ))}
-                    <Button variant="gold" size="sm">
-                        Book a Call
-                    </Button>
+                    <Link href="#contact">
+                        <Button variant="gold" size="sm" className="shadow-lg hover:shadow-accent/20">
+                            Book a Call
+                        </Button>
+                    </Link>
                 </nav>
 
                 {/* Mobile Menu Button */}
                 <button
-                    className="md:hidden p-2 text-primary"
+                    className="md:hidden relative z-50 p-2 text-white hover:text-accent transition-colors"
                     onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                 >
-                    {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+                    {mobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
                 </button>
             </div>
 
-            {/* Mobile Nav */}
-            {mobileMenuOpen && (
-                <div className="md:hidden absolute top-full left-0 w-full bg-white border-t p-6 shadow-xl flex flex-col gap-4 animate-fade-in">
-                    {navLinks.map((link) => (
+            {/* Mobile Nav Overlay */}
+            <div className={cn(
+                "md:hidden fixed inset-0 bg-[#050a09] z-40 flex items-center justify-center transition-all duration-500 ease-in-out",
+                mobileMenuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+            )}>
+                <div className="flex flex-col items-center gap-8 p-6 w-full max-w-sm">
+                    {navLinks.map((link, i) => (
                         <Link
                             key={link.name}
                             href={link.href}
-                            className="text-lg font-medium text-slate-800"
+                            className="text-3xl font-serif text-white hover:text-accent transition-colors"
                             onClick={() => setMobileMenuOpen(false)}
+                            style={{ transitionDelay: `${i * 100}ms` }}
                         >
                             {link.name}
                         </Link>
                     ))}
-                    <Button variant="gold" className="w-full">
-                        Book a Call
-                    </Button>
+                    <div className="w-12 h-[1px] bg-white/10 my-4"></div>
+                    <Link href="#contact" onClick={() => setMobileMenuOpen(false)} className="w-full">
+                        <Button variant="gold" size="lg" className="w-full">
+                            Book a Call
+                        </Button>
+                    </Link>
                 </div>
-            )}
+            </div>
         </header>
     )
 }
